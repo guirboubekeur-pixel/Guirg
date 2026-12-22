@@ -1,0 +1,40 @@
+{
+  "entities": {
+    "BoreholeRecord": {
+      "title": "BoreholeRecord",
+      "description": "Extracted or manually entered borehole/well record including names, coordinates, flow rate, area, depth, and technical notes.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "wellName": { "type": "string", "description": "Name or code of the borehole/well." },
+        "ownerName": { "type": "string", "description": "Owner or operator name." },
+        "permitNumber": { "type": "string", "description": "Permit or reference number." },
+        "locationName": { "type": "string", "description": "Wilaya, municipality, or locality." },
+        "wellCoordinates": { "type": "string", "description": "Borehole coordinates (UTM, WGS84, Lambert, etc.)." },
+        "wellCoordSystem": { "type": "string", "description": "Coordinate reference system." },
+        "landCoordinates": { "type": "string", "description": "Land parcel coordinates or boundary corners." },
+        "flowRate": { "type": "string", "description": "Water flow rate with unit if present." },
+        "area": { "type": "string", "description": "Irrigated or land parcel area with unit if present." },
+        "depth": { "type": "string", "description": "Total drilled depth with unit if present." },
+        "waterLevel": { "type": "string", "description": "Static or dynamic water level." },
+        "casingDiameter": { "type": "string", "description": "Casing/pipe diameter." },
+        "pumpDetails": { "type": "string", "description": "Pump specifications or power." },
+        "waterUse": { "type": "string", "description": "Usage type (agriculture, potable, industrial)." },
+        "aquiferType": { "type": "string", "description": "Aquifer or geological layer." },
+        "drillingDate": { "type": "string", "description": "Drilling or completion date." },
+        "status": { "type": "string", "description": "Operational status of the borehole." },
+        "extraDetails": { "type": "string", "description": "Any additional extracted information, corners, or notes." },
+        "sourceType": { "type": "string", "enum": ["ai_scan", "manual"], "description": "Origin of record creation." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server creation timestamp (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server update timestamp (FieldValue.serverTimestamp())." }
+      },
+      "required": ["userId", "wellName", "sourceType", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/boreholes/{boreholeId}": {
+      "schema": { "$ref": "#/entities/BoreholeRecord" },
+      "description": "User-scoped subcollection storing extracted and manually added borehole records."
+    }
+  }
+}

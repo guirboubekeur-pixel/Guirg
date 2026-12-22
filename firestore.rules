@@ -1,0 +1,96 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isOptionalBoundedString(data, field, maxLen) {
+      return !(field in data) || (data[field] is string && data[field].size() <= maxLen);
+    }
+
+    function isValidBorehole(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+        data.wellName is string && data.wellName.size() <= 200 &&
+        data.sourceType is string && data.sourceType in ['ai_scan', 'manual'] &&
+        isOptionalBoundedString(data, 'ownerName', 200) &&
+        isOptionalBoundedString(data, 'permitNumber', 120) &&
+        isOptionalBoundedString(data, 'locationName', 300) &&
+        isOptionalBoundedString(data, 'wellCoordinates', 400) &&
+        isOptionalBoundedString(data, 'wellCoordSystem', 80) &&
+        isOptionalBoundedString(data, 'landCoordinates', 1500) &&
+        isOptionalBoundedString(data, 'flowRate', 120) &&
+        isOptionalBoundedString(data, 'area', 120) &&
+        isOptionalBoundedString(data, 'depth', 120) &&
+        isOptionalBoundedString(data, 'waterLevel', 120) &&
+        isOptionalBoundedString(data, 'casingDiameter', 120) &&
+        isOptionalBoundedString(data, 'pumpDetails', 300) &&
+        isOptionalBoundedString(data, 'waterUse', 200) &&
+        isOptionalBoundedString(data, 'aquiferType', 200) &&
+        isOptionalBoundedString(data, 'drillingDate', 80) &&
+        isOptionalBoundedString(data, 'status', 100) &&
+        isOptionalBoundedString(data, 'extraDetails', 3000) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    match /users/{userId}/boreholes/{boreholeId} {
+      allow get: if isOwner(userId) && isValidId(boreholeId);
+      allow list: if isOwner(userId);
+
+      allow create: if isOwner(userId) &&
+        isValidId(boreholeId) &&
+        isValidBorehole(incoming()) &&
+        incoming().userId == userId &&
+        incoming().keys().hasAll(['userId', 'wellName', 'sourceType', 'createdAt', 'updatedAt']) &&
+        incoming().keys().hasOnly([
+          'userId', 'wellName', 'ownerName', 'permitNumber', 'locationName',
+          'wellCoordinates', 'wellCoordSystem', 'landCoordinates',
+          'flowRate', 'area', 'depth', 'waterLevel', 'casingDiameter',
+          'pumpDetails', 'waterUse', 'aquiferType', 'drillingDate',
+          'status', 'extraDetails', 'sourceType', 'createdAt', 'updatedAt'
+        ]) &&
+        incoming().createdAt <= request.time &&
+        incoming().updatedAt <= request.time;
+
+      allow update: if isValidBorehole(incoming()) &&
+        isOwner(userId) &&
+        isValidId(boreholeId) &&
+        incoming().userId == existing().userId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().sourceType == existing().sourceType &&
+        incoming().updatedAt <= request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'wellName', 'ownerName', 'permitNumber', 'locationName',
+          'wellCoordinates', 'wellCoordSystem', 'landCoordinates',
+          'flowRate', 'area', 'depth', 'waterLevel', 'casingDiameter',
+          'pumpDetails', 'waterUse', 'aquiferType', 'drillingDate',
+          'status', 'extraDetails', 'updatedAt'
+        ]);
+
+      allow delete: if isOwner(userId) && isValidId(boreholeId);
+    }
+  }
+}

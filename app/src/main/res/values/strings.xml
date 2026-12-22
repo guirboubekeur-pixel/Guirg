@@ -1,0 +1,100 @@
+<resources>
+    <string name="app_name">سجل المناقب</string>
+    <string name="app_tagline">مسح ذكي لبيانات وإحداثيات المناقب والآبار</string>
+
+    <!-- Navigation -->
+    <string name="nav_scan">المسح</string>
+    <string name="nav_records">السجل</string>
+    <string name="nav_export">التصدير</string>
+
+    <!-- Auth -->
+    <string name="auth_title">سجل المناقب</string>
+    <string name="auth_subtitle">صوّر وثائق أو جداول المناقب ليقوم الذكاء الاصطناعي باستخلاص الأسماء والإحداثيات والتدفق والعمق والمساحة وتصديرها إلى إكسل بضغطة زر.</string>
+    <string name="auth_feature_scan">مسح الصور والوثائق والجداول بالكاميرا أو المعرض</string>
+    <string name="auth_feature_ai">استخلاص دقيق للإحداثيات والعمق والتدفق والمساحة</string>
+    <string name="auth_feature_excel">تصدير مباشر ومنسّق إلى ملف Excel (.xlsx)</string>
+    <string name="auth_feature_cloud">حفظ سحابي آمن ومزامنة تلقائية لسجلاتك</string>
+    <string name="sign_in_with_google">المتابعة بحساب Google</string>
+    <string name="sign_out">تسجيل الخروج</string>
+    <string name="sign_out_confirm_title">تسجيل الخروج</string>
+    <string name="sign_out_confirm_body">هل تريد تسجيل الخروج من حسابك؟ ستبقى جميع المناقب محفوظة بأمان.</string>
+
+    <!-- Scan -->
+    <string name="scan_header_title">المسح الذكي للمناقب</string>
+    <string name="scan_header_subtitle">التقط صورة أو اختر عدة صور لاستخلاص جميع بيانات المنقب تلقائياً</string>
+    <string name="action_camera">تصوير بالكاميرا</string>
+    <string name="action_gallery">اختيار من المعرض</string>
+    <string name="action_extract_ai">استخلاص البيانات بالذكاء الاصطناعي</string>
+    <string name="action_add_more">إضافة صور</string>
+    <string name="action_clear_images">مسح الصور</string>
+    <string name="scan_hint_label">توجيه إضافي للذكاء (اختياري)</string>
+    <string name="scan_hint_placeholder">مثال: استخلص كل صف في الجدول، أو ركّز على إحداثيات UTM</string>
+    <string name="scan_loading_title">جارٍ قراءة الصور واستخلاص البيانات…</string>
+    <string name="scan_loading_subtitle">يتم تحليل الأسماء والإحداثيات والتدفق والمساحة والعمق</string>
+    <string name="scan_review_title">نتائج الاستخلاص (%1$d)</string>
+    <string name="scan_save_all">حفظ الكل في السجل (%1$d)</string>
+    <string name="scan_save_one">حفظ هذا المنقب</string>
+    <string name="scan_discard">إلغاء النتائج</string>
+    <string name="camera_permission_denied">تم رفض إذن الكاميرا. يمكنك اختيار الصور مباشرة من المعرض.</string>
+    <string name="ai_no_results">لم يتم العثور على بيانات مناقب واضحة في الصور. جرّب صورة أوضح أو إضاءة أفضل.</string>
+
+    <!-- Records -->
+    <string name="records_search_placeholder">ابحث بالاسم أو المالك أو الموقع أو الإحداثيات…</string>
+    <string name="records_empty_title">لا توجد مناقب مسجّلة بعد</string>
+    <string name="records_empty_subtitle">ابدأ بتصوير وثيقة منقب أو أضف سجلاً يدوياً لتظهر هنا وتكون جاهزة للتصدير إلى إكسل.</string>
+    <string name="records_add_manual">إضافة منقب</string>
+    <string name="filter_all">الكل</string>
+    <string name="filter_with_flow">بها تدفق</string>
+    <string name="filter_with_area">بها مساحة</string>
+    <string name="filter_with_coords">موثّقة بإحداثيات</string>
+    <string name="stat_total_wells">إجمالي المناقب</string>
+    <string name="stat_with_coords">موثّقة بإحداثيات</string>
+    <string name="stat_with_flow">بها تدفق</string>
+
+    <!-- Fields -->
+    <string name="field_well_name">اسم المنقب / البئر</string>
+    <string name="field_owner_name">اسم المالك / المستثمر</string>
+    <string name="field_permit_number">رقم الرخصة / المرجع</string>
+    <string name="field_location_name">الموقع / البلدية / الولاية</string>
+    <string name="field_well_coords">إحداثيات المنقب</string>
+    <string name="field_coord_system">نظام الإحداثيات</string>
+    <string name="field_land_coords">إحداثيات الأرض</string>
+    <string name="field_flow_rate">التدفق</string>
+    <string name="field_area">المساحة</string>
+    <string name="field_depth">العمق الكلي</string>
+    <string name="field_water_level">منسوب الماء</string>
+    <string name="field_casing_diameter">قطر التغليف</string>
+    <string name="field_pump_details">تفاصيل المضخة</string>
+    <string name="field_water_use">الاستعمال</string>
+    <string name="field_aquifer_type">الطبقة المائية</string>
+    <string name="field_drilling_date">تاريخ الحفر / الإنجاز</string>
+    <string name="field_status">الحالة</string>
+    <string name="field_extra_details">بيانات وملاحظات إضافية</string>
+
+    <!-- Export -->
+    <string name="export_title">تصدير إلى Excel</string>
+    <string name="export_subtitle">يتم إنشاء ملف .xlsx احترافي يدعم اللغة العربية من اليمين إلى اليسار مع جميع الأعمدة والتنسيقات.</string>
+    <string name="export_save_button">تصدير وحفظ ملف Excel (.xlsx)</string>
+    <string name="export_share_button">مشاركة ملف Excel</string>
+    <string name="export_quick_button">تصدير Excel</string>
+    <string name="export_preview_title">معاينة جدول إكسل</string>
+    <string name="export_columns_summary">%1$d عمود • %2$d منقب جاهز للتصدير</string>
+    <string name="export_success">تم تصدير ملف إكسل بنجاح</string>
+    <string name="export_empty">لا توجد سجلات لتصديرها. قم بمسح صورة أو إضافة منقب أولاً.</string>
+
+    <!-- Common Actions -->
+    <string name="action_save">حفظ</string>
+    <string name="action_save_changes">حفظ التعديلات</string>
+    <string name="action_cancel">إلغاء</string>
+    <string name="action_delete">حذف</string>
+    <string name="action_edit">تعديل</string>
+    <string name="action_copy">نسخ</string>
+    <string name="action_share">مشاركة</string>
+    <string name="action_retry">إعادة المحاولة</string>
+    <string name="action_close">إغلاق</string>
+    <string name="copied_to_clipboard">تم النسخ إلى الحافظة</string>
+    <string name="delete_confirm_title">حذف المنقب</string>
+    <string name="delete_confirm_body">هل أنت متأكد من حذف هذا السجل نهائياً من قاعدة البيانات؟</string>
+    <string name="saved_success">تم الحفظ بنجاح</string>
+    <string name="deleted_success">تم حذف السجل</string>
+</resources>

@@ -1,0 +1,6 @@
+{
+  "name": "سجل المناقب",
+  "description": "تطبيق لاستخلاص بيانات وإحداثيات المناقب والآبار من الصور بالذكاء الاصطناعي وتصديرها إلى ملف إكسل.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
