@@ -37,7 +37,7 @@ jobs:
             echo "sdkmanager not found; relying on pre-accepted licenses for Gradle auto-download."
           fi
 
-      - name: Restore debug keystore
+      - name: Ensure debug keystore
         run: |
           if [ -f debug.keystore.base64 ]; then
             tr -d '[:space:]' < debug.keystore.base64 | base64 -d > debug.keystore
@@ -49,13 +49,19 @@ jobs:
               -dname "CN=Android Debug,O=Android,C=US"
             echo "Generated fallback debug.keystore"
           fi
-          chmod +x gradlew
+          if [ -f gradlew ]; then chmod +x gradlew; fi
+          echo "Project root files:"
+          ls -la
+          echo "google-services.json present:"
+          ls -la app/google-services.json || true
 
-      - name: Set up Gradle
+      - name: Set up Gradle 9.3.1
         uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.3.1'
 
       - name: Build Debug APK
-        run: ./gradlew :app:assembleDebug --no-daemon
+        run: gradle :app:assembleDebug --no-daemon
 
       - name: Verify APK & record SHA-1 fingerprint
         run: |
@@ -68,7 +74,7 @@ jobs:
             echo "حمّل الملف **manaqeb-app-apk** من قسم **Artifacts** في الأسفل، ثم فك الضغط وثبّت **app-debug.apk** على هاتفك."
             echo ""
             if [ -n "$SHA1" ]; then
-              echo "- **SHA-1:** \`$SHA1\`"
+              echo "- **SHA-1 (لإضافته في Firebase إن طلب ذلك تسجيل الدخول):** \`$SHA1\`"
             fi
           } >> "$GITHUB_STEP_SUMMARY"
 
