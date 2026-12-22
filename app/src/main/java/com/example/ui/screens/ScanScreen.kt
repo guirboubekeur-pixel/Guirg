@@ -213,6 +213,7 @@ fun ScanScreen(
                             onClick = requestCameraWithPermission,
                             enabled = !isAnalyzing,
                             shape = RoundedCornerShape(14.dp),
+                            contentPadding = PaddingValues(horizontal = 12.dp, vertical = 10.dp),
                             modifier = Modifier
                                 .weight(1f)
                                 .height(52.dp)
@@ -239,6 +240,7 @@ fun ScanScreen(
                             },
                             enabled = !isAnalyzing,
                             shape = RoundedCornerShape(14.dp),
+                            contentPadding = PaddingValues(horizontal = 12.dp, vertical = 10.dp),
                             modifier = Modifier
                                 .weight(1f)
                                 .height(52.dp)

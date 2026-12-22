@@ -22,8 +22,8 @@
     <!-- Scan -->
     <string name="scan_header_title">المسح الذكي للمناقب</string>
     <string name="scan_header_subtitle">التقط صورة أو اختر عدة صور لاستخلاص جميع بيانات المنقب تلقائياً</string>
-    <string name="action_camera">تصوير بالكاميرا</string>
-    <string name="action_gallery">اختيار من المعرض</string>
+    <string name="action_camera">تصوير</string>
+    <string name="action_gallery">المعرض</string>
     <string name="action_extract_ai">استخلاص البيانات بالذكاء الاصطناعي</string>
     <string name="action_add_more">إضافة صور</string>
     <string name="action_clear_images">مسح الصور</string>
