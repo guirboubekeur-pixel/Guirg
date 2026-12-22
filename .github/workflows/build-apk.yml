@@ -33,27 +33,44 @@ jobs:
           if [ -n "$SDKMANAGER" ]; then
             echo "Found sdkmanager: $SDKMANAGER"
             yes | "$SDKMANAGER" --licenses > /dev/null 2>&1 || true
-          else
-            echo "sdkmanager not found; relying on pre-accepted licenses for Gradle auto-download."
+          fi
+
+      - name: Verify Firebase config (google-services.json)
+        env:
+          GOOGLE_SERVICES_SECRET: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: |
+          if [ -n "$GOOGLE_SERVICES_SECRET" ]; then
+            printf '%s' "$GOOGLE_SERVICES_SECRET" > app/google-services.json
+            echo "Wrote app/google-services.json from GitHub Secret."
+          fi
+          if [ ! -f app/google-services.json ]; then
+            {
+              echo "## ⚠️ ينقص ملف app/google-services.json"
+              echo ""
+              echo "ارفع ملف **google-services.json** (موجود داخل ملف الـ ZIP الذي نزّلته في مجلد \`app/\`) إلى هذا الرابط:"
+              echo "https://github.com/guirboubekeur-pixel/Guirg/upload/main/app"
+            } >> "$GITHUB_STEP_SUMMARY"
+            echo "ERROR: app/google-services.json is missing. Upload it to app/ or set the GOOGLE_SERVICES_JSON secret."
+            exit 1
           fi
 
       - name: Ensure debug keystore
+        env:
+          DEBUG_KEYSTORE_SECRET: ${{ secrets.DEBUG_KEYSTORE_BASE64 }}
         run: |
-          if [ -f debug.keystore.base64 ]; then
+          if [ -n "$DEBUG_KEYSTORE_SECRET" ]; then
+            printf '%s' "$DEBUG_KEYSTORE_SECRET" | tr -d '[:space:]' | base64 -d > debug.keystore
+            echo "Restored debug.keystore from GitHub Secret."
+          elif [ -f debug.keystore.base64 ]; then
             tr -d '[:space:]' < debug.keystore.base64 | base64 -d > debug.keystore
-            echo "Restored debug.keystore from debug.keystore.base64"
+            echo "Restored debug.keystore from debug.keystore.base64."
           elif [ ! -f debug.keystore ]; then
             keytool -genkeypair -v -keystore debug.keystore \
               -storepass android -alias androiddebugkey -keypass android \
               -keyalg RSA -keysize 2048 -validity 10000 \
               -dname "CN=Android Debug,O=Android,C=US"
-            echo "Generated fallback debug.keystore"
+            echo "Generated fallback debug.keystore."
           fi
-          if [ -f gradlew ]; then chmod +x gradlew; fi
-          echo "Project root files:"
-          ls -la
-          echo "google-services.json present:"
-          ls -la app/google-services.json || true
 
       - name: Set up Gradle 9.3.1
         uses: gradle/actions/setup-gradle@v4
@@ -67,15 +84,19 @@ jobs:
         run: |
           APK_PATH="app/build/outputs/apk/debug/app-debug.apk"
           test -f "$APK_PATH"
-          SHA1=$(keytool -printcert -jarfile "$APK_PATH" | grep "SHA1:" | awk '{print $2}' || true)
+          SHA1=$(keytool -list -v -keystore debug.keystore -alias androiddebugkey -storepass android -keypass android | awk -F'SHA1: ' '/SHA1:/{print $2}' | tr -d '[:space:]')
           {
             echo "## ✅ تم بناء تطبيق سجل المناقب بنجاح"
             echo ""
-            echo "حمّل الملف **manaqeb-app-apk** من قسم **Artifacts** في الأسفل، ثم فك الضغط وثبّت **app-debug.apk** على هاتفك."
+            echo "### بصمة التطبيق (SHA-1) لإضافتها في Firebase:"
+            echo "\`\`\`"
+            echo "$SHA1"
+            echo "\`\`\`"
             echo ""
-            if [ -n "$SHA1" ]; then
-              echo "- **SHA-1 (لإضافته في Firebase إن طلب ذلك تسجيل الدخول):** \`$SHA1\`"
-            fi
+            echo "افتح إعدادات Firebase ثم اختر Add fingerprint والصق البصمة أعلاه ثم Save:"
+            echo "https://console.firebase.google.com/project/gen-lang-client-0494573566/settings/general"
+            echo ""
+            echo "حمّل الملف **manaqeb-app-apk** من قسم **Artifacts** في الأسفل، ثم فك الضغط وثبّت **app-debug.apk** على هاتفك."
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload APK artifact
